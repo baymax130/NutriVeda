@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+@import './styles/theme.css';
+
+@layer base {
+  * {
+    @apply border-charcoal-700/60;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+    color-scheme: dark;
+  }
+
+  body {
+    @apply min-h-screen font-sans text-cream-100;
+    background-color: var(--nv-bg);
+  }
+
+  #root {
+    @apply relative min-h-screen;
+  }
+
+  ::selection {
+    background: rgba(16, 185, 129, 0.35);
+    color: var(--nv-text);
+  }
+
+  /* Premium scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--nv-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--nv-primary), var(--nv-accent));
+    border-radius: 999px;
+    border: 2px solid var(--nv-bg);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--nv-secondary), var(--nv-primary));
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--nv-primary) var(--nv-bg);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-cream-50;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism */
+  .glass-panel {
+    @apply rounded-[var(--radius-card)] border border-white/[0.08] bg-charcoal-800/50 shadow-xl shadow-black/20 backdrop-blur-2xl;
+  }
+
+  .glass-panel-hover {
+    @apply rounded-[var(--radius-card)] border border-white/[0.08] bg-charcoal-800/50 shadow-xl shadow-black/20 backdrop-blur-2xl transition-all duration-300 ease-out;
+  }
+
+  .glass-panel-hover:hover {
+    @apply border-emerald-500/25 bg-charcoal-800/70 -translate-y-0.5;
+    box-shadow: 0 20px 40px -12px rgba(16, 185, 129, 0.15);
+  }
+
+  .glass-nav {
+    @apply border-b border-white/[0.06] bg-charcoal-950/70 backdrop-blur-2xl;
+  }
+
+  /* Gradients */
+  .text-gradient {
+    @apply bg-gradient-to-r from-emerald-400 via-teal-400 to-saffron-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-warm {
+    @apply bg-gradient-to-r from-saffron-400 to-emerald-400 bg-clip-text text-transparent;
+  }
+
+  .bg-gradient-mesh {
+    background:
+      radial-gradient(ellipse 90% 60% at 10% -10%, rgba(16, 185, 129, 0.18), transparent 50%),
+      radial-gradient(ellipse 70% 50% at 90% 20%, rgba(20, 184, 166, 0.12), transparent 45%),
+      radial-gradient(ellipse 60% 40% at 50% 100%, rgba(245, 158, 11, 0.1), transparent 50%),
+      var(--nv-bg);
+  }
+
+  .bg-gradient-animated {
+    background: linear-gradient(
+      -45deg,
+      #0c0e10,
+      #12151a,
+      rgba(16, 185, 129, 0.08),
+      rgba(245, 158, 11, 0.06),
+      #0c0e10
+    );
+    background-size: 400% 400%;
+    animation: nv-gradient-shift 18s ease infinite;
+  }
+
+  .gradient-border {
+    position: relative;
+    background: var(--nv-glass);
+    backdrop-filter: blur(var(--nv-blur));
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.5), rgba(245, 158, 11, 0.3), rgba(20, 184, 166, 0.4));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Glow effects */
+  .glow-emerald {
+    box-shadow: 0 0 40px -8px var(--nv-primary-glow);
+  }
+
+  .glow-saffron {
+    box-shadow: 0 0 40px -8px var(--nv-secondary-glow);
+  }
+
+  /* Interactive */
+  .hover-lift {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .hover-lift:hover {
+    @apply -translate-y-1;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-950;
+  }
+
+  /* Typography */
+  .heading-xl {
+    @apply font-display text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl;
+  }
+
+  .heading-lg {
+    @apply font-display text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+
+  .body-muted {
+    @apply text-cream-300 leading-relaxed;
+  }
+
+  .label-caps {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400;
+  }
+}

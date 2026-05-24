@@ -1,0 +1,26 @@
+USE nutriveda;
+
+CREATE TABLE IF NOT EXISTS profiles (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL UNIQUE,
+  age INT UNSIGNED DEFAULT NULL,
+  gender VARCHAR(30) DEFAULT NULL,
+  height_cm DECIMAL(5, 2) DEFAULT NULL,
+  weight_kg DECIMAL(5, 2) DEFAULT NULL,
+  activity_level VARCHAR(50) DEFAULT NULL,
+  work_lifestyle VARCHAR(50) DEFAULT NULL,
+  sleep_hours DECIMAL(3, 1) DEFAULT NULL,
+  water_intake_liters DECIMAL(4, 2) DEFAULT NULL,
+  food_preference VARCHAR(30) DEFAULT NULL,
+  allergies TEXT DEFAULT NULL,
+  favorite_foods TEXT DEFAULT NULL,
+  disliked_foods TEXT DEFAULT NULL,
+  digestion_quality VARCHAR(30) DEFAULT NULL,
+  stress_level VARCHAR(30) DEFAULT NULL,
+  energy_level VARCHAR(30) DEFAULT NULL,
+  health_goals TEXT DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_profiles_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  INDEX idx_profiles_user_id (user_id)
+) ENGINE=InnoDB;
